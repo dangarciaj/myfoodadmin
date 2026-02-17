@@ -1,1 +1,84 @@
-<p>dashboard works!</p>
+<div class="dashboard-container">
+  
+  <header class="page-header">
+    <h2>Monitor de Pedidos (KDS)</h2>
+    <div class="stats">
+      <span>{{ orders.length }} Pedidos Ativos</span>
+    </div>
+  </header>
+
+  <div class="kanban-board">
+    
+    <div class="kanban-column pending-col">
+      <div class="column-header">
+        <h3>Pendentes</h3>
+        <span class="badge">{{ getOrdersByStatus('PENDING').length }}</span>
+      </div>
+      
+      <div class="cards-list">
+        @for (order of getOrdersByStatus('PENDING'); track order.id) {
+          <div class="order-card">
+            <div class="card-header">
+              <span class="platform-tag" [class]="order.platform.toLowerCase()">{{ order.platform }}</span>
+              <span class="order-time">{{ order.time }}</span>
+            </div>
+            <h4 class="customer-name">{{ order.customer }}</h4>
+            <ul class="order-items">
+              @for (item of order.items; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+            <div class="card-footer">
+              <span class="total-price">R$ {{ order.total }}</span>
+              <button class="action-btn">Aceitar</button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="kanban-column preparing-col">
+      <div class="column-header">
+        <h3>Em Preparo</h3>
+        <span class="badge">{{ getOrdersByStatus('PREPARING').length }}</span>
+      </div>
+      <div class="cards-list">
+        @for (order of getOrdersByStatus('PREPARING'); track order.id) {
+          <div class="order-card">
+            <div class="card-header">
+              <span class="platform-tag" [class]="order.platform.toLowerCase()">{{ order.platform }}</span>
+              <span class="order-time">{{ order.time }}</span>
+            </div>
+            <h4 class="customer-name">{{ order.customer }}</h4>
+            <div class="card-footer">
+              <span class="total-price">R$ {{ order.total }}</span>
+              <button class="action-btn outline">Pronto</button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="kanban-column ready-col">
+      <div class="column-header">
+        <h3>Prontos / Entrega</h3>
+        <span class="badge">{{ getOrdersByStatus('READY').length }}</span>
+      </div>
+      <div class="cards-list">
+        @for (order of getOrdersByStatus('READY'); track order.id) {
+          <div class="order-card ready">
+            <div class="card-header">
+              <span class="platform-tag" [class]="order.platform.toLowerCase()">{{ order.platform }}</span>
+              <span class="order-time">{{ order.time }}</span>
+            </div>
+            <h4 class="customer-name">{{ order.customer }}</h4>
+            <div class="card-footer">
+              <span class="status-text">Aguardando Motoboy</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+  </div>
+</div>

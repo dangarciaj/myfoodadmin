@@ -1,0 +1,23 @@
+<div class="layout-wrapper">
+  
+  <app-sidebar></app-sidebar>
+
+  <div class="content-wrapper">
+    
+    <header class="top-bar">
+        <h1>Painel de Controle</h1>
+        
+        <div class="store-selector">
+           <span>Loja:</span>
+           <select>
+             <option>Todas as Lojas</option>
+             <option>Burger King - Centro</option>
+           </select>
+        </div>
+    </header>
+
+    <main class="main-content">
+      <router-outlet></router-outlet> 
+    </main>
+  </div>
+</div>
