@@ -1,15 +1,11 @@
-# Dependências
 node_modules/
 
-# Build (o site compilado)
 dist/
 out-tsc/
 
-# Configurações locais e Logs
 .idea/
 .vscode/
 *.log
 .DS_Store
 
-# Variáveis de ambiente (SEGREDO - NUNCA SUBIR)
 .env
