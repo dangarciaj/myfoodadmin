@@ -1,0 +1,13 @@
+@MyFoodAdmin.API_HostAddress = http://localhost:5282
+
+POST {{MyFoodAdmin.API_HostAddress}}/webhooks/order
+Content-Type: application/json
+
+{
+  "externalId": "123",
+  "platform": "IFOOD",
+  "customerName": "Dan",
+  "totalAmount": 59.90
+}
+
+###
