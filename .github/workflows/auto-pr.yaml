@@ -1,0 +1,39 @@
+name: Backend CI + Auto PR
+
+on:
+  push:
+    branches:
+      - 'feature/*'
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v3
+        with:
+          dotnet-version: 8.0.x
+
+      - run: dotnet restore ./backend
+      - run: dotnet build ./backend --no-restore
+      - run: dotnet test ./backend --no-build
+
+  create-pr:
+    needs: backend
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Create PR
+        uses: peter-evans/create-pull-request@v5
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          base: main
+          branch: ${{ github.ref_name }}
+          title: "Auto PR: ${{ github.ref_name }}"
+          body: |
+            PR automático (backend validado).
